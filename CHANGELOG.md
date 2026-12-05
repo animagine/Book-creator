@@ -8,6 +8,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- 3D book preview (`src/features/preview/`): a three.js book with curling page turns, a spine shadow and a soft drop shadow. You can turn pages with buttons, arrow keys, a tap on either half, or a swipe. How it stays light:
+  - three.js (about 130 KB gzipped) and pdf.js load only when the Preview step opens. pdf.js loads only if the book has PDF pages.
+  - It renders only while something moves. Nothing redraws when the book is still.
+  - Page curl is calculated in the vertex shader from a closed-form formula, and every page shares one 24-segment mesh.
+  - Textures are sized to the screen (512 to 1536 px) and exist only for leaves near the open spread. Far ones are freed as you turn.
+  - Pages hidden in the stacks aren't drawn.
+  - Leaving the step disposes every texture, the renderer and the WebGL context.
+  - Pixel ratio is capped at 2. Antialiasing is off on high-density screens, which don't need it.
+  - Reduced motion: turns happen instantly. No WebGL: a clear message, and the download still works.
 - Spread maths (`src/core/spreads.ts`): pairs pages into leaves, describes the open spread, picks texture sizes from the screen (512, 1024 or 1536 px, never more), and picks which leaves need textures near the open spread.
 - Page rasterizer (`src/lib/raster/`): draws a page as it looks after trimming, with art placed exactly where the PDF puts it. Images are decoded already shrunk. PDF pages use pdf.js, which loads only the first time a PDF page needs drawing.
 - Dependencies: `three` and `pdfjs-dist`, both loaded only by the preview step.

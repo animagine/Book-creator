@@ -459,3 +459,40 @@ fieldset > .choice { margin-top: var(--space-4); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Preview ---------- */
+.preview-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 70vh;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  overflow: hidden;
+  touch-action: pan-y; /* horizontal swipes turn pages, vertical ones still scroll */
+  cursor: pointer;
+}
+@media (min-width: 40rem) {
+  .preview-stage { aspect-ratio: 16 / 10; }
+}
+.preview-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.preview-status {
+  flex: 1;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+.preview-message { margin-top: var(--space-4); color: var(--color-muted); }
+.preview-message:empty { display: none; }
+.preview-hint { margin-top: var(--space-3); }
