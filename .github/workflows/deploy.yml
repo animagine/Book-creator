@@ -1,9 +1,14 @@
 name: Deploy to GitHub Pages
 
-# Publishes the app every time main changes. Tests must pass first.
+# Publishes the app to GitHub Pages. Tests must pass first.
+#
+# Manual for now: GitHub Pages keeps failing with "Deployment failed, try again
+# later" (issue #5). CI (ci.yml) still tests every PR and push to main. To
+# publish: Actions tab > "Deploy to GitHub Pages" > Run workflow.
+# Once #5 is resolved, add this back under `on:`
+#   push:
+#     branches: [main]
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
