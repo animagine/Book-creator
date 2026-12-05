@@ -11,6 +11,7 @@ It's split into **features**, and each feature is a self-contained folder. Think
 ```
 src/
   core/          Pure logic, no DOM. Units, presets, page geometry, book state rules.
+  lib/files/     Shared file reading: format detection, image sizes, PDF splitting.
   features/
     settings/    Pick the platform, trim size, bleed and layout options.
     import/      Turn dropped files into page items (PNG, JPG, WebP, PDF).
@@ -24,7 +25,7 @@ src/
 ## Rules every feature follows
 
 1. **Core is pure.** Files in `src/core/` never touch the DOM or do I/O. They take data and return data, so they are easy to test.
-2. **Features don't import each other.** A feature may import from `core/` and `app/store`, never from another feature's folder. They talk only through the store.
+2. **Features don't import each other.** A feature may import from `core/`, `lib/` and `app/`, never from another feature's folder. They talk only through the store. Code two features need goes in `lib/`.
 3. **One entry point per feature.** Each UI feature exports a `mount…(container, store)` function and returns an `unmount` function.
 4. **Errors are values at boundaries.** Anything that reads user files returns a result (`{ ok: true, value }` or `{ ok: false, error }`) instead of throwing, so the UI can show a clear message.
 5. **Accessible by default.** WCAG 2.1 AA: semantic HTML, every control is keyboard-usable, reorder works with buttons (not drag only), and status changes are announced through a live region.

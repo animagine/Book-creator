@@ -1,7 +1,7 @@
 import { announce } from "../../app/announce";
 import { el } from "../../app/dom";
 import type { Store } from "../../app/store";
-import { ACCEPTED_TYPES, readFiles } from "./read-file";
+import { ACCEPTED_TYPES, readFiles } from "../../lib/files";
 
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
 

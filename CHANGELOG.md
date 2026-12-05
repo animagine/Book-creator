@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Moved file reading from `features/import/` to `src/lib/files/` so other features (like the cover picker) can use it without importing another feature.
+
+## [0.1.0] - 2026-12-05
+
 ### Added
 
 - CI workflow: type check, tests and build on every pull request. Deploy workflow: publishes the app to GitHub Pages on every push to `main`, after tests pass.
