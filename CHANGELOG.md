@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Settings panel (`src/features/settings/`): pick a platform, a trim size or a custom size, custom bleed amount and edges, fit or fill, and blank backs. Shows the final PDF page size including bleed. Invalid sizes show an inline error and don't change the book.
 - PDF compiler (`src/features/compile/`): builds the book with MediaBox, BleedBox and TrimBox per page, blank backs, fit or fill placement, title and author metadata. Source PDFs are loaded once and embedded as vector pages; blank source pages are handled.
 - Page list (`src/features/page-list/`): thumbnails, move up/down and remove buttons that work by keyboard, focus kept on the moved page, and a per-page print DPI badge.
 - Book checks (`src/core/quality.ts`): empty book, platform page limits and images below 300 DPI.
