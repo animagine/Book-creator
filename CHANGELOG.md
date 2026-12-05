@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Step events (`src/app/step-events.ts`): each step's container gets `step:enter` and `step:leave` events, so heavy features can load only when shown and pause when hidden.
+
+## [0.2.0] - 2026-12-05
+
+### Added
+
 - Cool minimal theme (`src/styles/main.css`): slate neutrals with one teal accent, hairline borders, soft shadows and more whitespace. Options are roomy cards (16–24px padding, 12–16px gaps) that are clickable across the whole card. Every text colour pair is AA-checked and noted in the file.
 - Guided steps (`src/features/steps/`): Print setup, Cover, Inside pages, Back page and Download, one at a time. Progress list you can jump around in, Back and Next buttons, and Skip on optional steps that are still empty. Focus moves to each step's heading. The download step warns when there's no cover.
 - Cover and back page pickers (`src/features/page-slot/`): one reusable component that holds a single page, with preview, DPI badge, Replace and Remove. A multi-page PDF uses its first page and says so.

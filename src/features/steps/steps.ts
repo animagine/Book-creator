@@ -1,4 +1,5 @@
 import { el } from "../../app/dom";
+import { STEP_ENTER, STEP_LEAVE } from "../../app/step-events";
 import type { AppState, Store } from "../../app/store";
 import { clampStep, nextLabel, type StepDefinition } from "./step-logic";
 
@@ -56,8 +57,13 @@ export function mountSteps(container: HTMLElement, store: Store, steps: readonly
 
   /** Moves to a step and puts focus on its heading so screen readers hear where they are. */
   function goTo(index: number): void {
+    const previous = current;
     current = clampStep(index, steps.length);
     render(store.get());
+    if (previous !== current) {
+      panels[previous]?.dispatchEvent(new CustomEvent(STEP_LEAVE));
+      panels[current]?.dispatchEvent(new CustomEvent(STEP_ENTER));
+    }
     panels[current]?.querySelector<HTMLElement>("h2")?.focus();
     window.scrollTo({ top: 0 });
   }
