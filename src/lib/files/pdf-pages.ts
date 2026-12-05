@@ -1,4 +1,4 @@
-import { PDFDocument } from "@pdfme/pdf-lib";
+import type { PDFDocument } from "@pdfme/pdf-lib";
 import type { PdfPage } from "../../core/book";
 import { err, ok, type Result } from "../../core/result";
 
@@ -10,6 +10,8 @@ export async function pdfToPages(
 ): Promise<Result<PdfPage[]>> {
   let doc: PDFDocument;
   try {
+    // Loaded on first use so the PDF library isn't part of the first page load.
+    const { PDFDocument } = await import("@pdfme/pdf-lib");
     doc = await PDFDocument.load(bytes);
   } catch (cause) {
     const encrypted = String(cause).toLowerCase().includes("encrypt");

@@ -6,6 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The PDF library now loads on first use: when a PDF is imported or the book is downloaded. The first page load's JavaScript went from 609 KB (248 KB gzipped) to 36 KB (13 KB gzipped).
+
+### Added
+
+- Preview step between Back page and Download (`src/main.ts`).
+- 3D book preview (`src/features/preview/`): a three.js book with curling page turns, a spine shadow and a soft drop shadow. You can turn pages with buttons, arrow keys, a tap on either half, or a swipe. How it stays light:
+  - three.js (about 130 KB gzipped) and pdf.js load only when the Preview step opens. pdf.js loads only if the book has PDF pages.
+  - It renders only while something moves. Nothing redraws when the book is still.
+  - Page curl is calculated in the vertex shader from a closed-form formula, and every page shares one 24-segment mesh.
+  - Textures are sized to the screen (512 to 1536 px) and exist only for leaves near the open spread. Far ones are freed as you turn.
+  - Pages hidden in the stacks aren't drawn.
+  - Leaving the step disposes every texture, the renderer and the WebGL context.
+  - Pixel ratio is capped at 2. Antialiasing is off on high-density screens, which don't need it.
+  - Reduced motion: turns happen instantly. No WebGL: a clear message, and the download still works.
+- Spread maths (`src/core/spreads.ts`): pairs pages into leaves, describes the open spread, picks texture sizes from the screen (512, 1024 or 1536 px, never more), and picks which leaves need textures near the open spread.
+- Page rasterizer (`src/lib/raster/`): draws a page as it looks after trimming, with art placed exactly where the PDF puts it. Images are decoded already shrunk. PDF pages use pdf.js, which loads only the first time a PDF page needs drawing.
+- Dependencies: `three` and `pdfjs-dist`, both loaded only by the preview step.
+- Step events (`src/app/step-events.ts`): each step's container gets `step:enter` and `step:leave` events, so heavy features can load only when shown and pause when hidden.
+
+## [0.2.0] - 2026-12-05
+
 ### Added
 
 - Cool minimal theme (`src/styles/main.css`): slate neutrals with one teal accent, hairline borders, soft shadows and more whitespace. Options are roomy cards (16–24px padding, 12–16px gaps) that are clickable across the whole card. Every text colour pair is AA-checked and noted in the file.

@@ -4,6 +4,7 @@ import { mountExportPanel } from "./features/export";
 import { mountImportPanel } from "./features/import";
 import { mountPageList } from "./features/page-list";
 import { mountPageSlot } from "./features/page-slot";
+import { mountPreviewPanel } from "./features/preview";
 import { mountSettingsPanel } from "./features/settings";
 import { mountSteps, type Step } from "./features/steps";
 import "./styles/main.css";
@@ -54,6 +55,13 @@ const STEPS: readonly Step[] = [
         heading: "Add a back page (optional)",
         description: "The last page of your book, like an about-the-artist page. Skip it if you don't have one.",
       }),
+  },
+  {
+    id: "preview",
+    title: "Preview",
+    optional: false,
+    isComplete: () => false,
+    mount: mountPreviewPanel,
   },
   {
     id: "download",

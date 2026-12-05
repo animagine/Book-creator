@@ -12,6 +12,7 @@ It's split into **features**, and each feature is a self-contained folder. Think
 src/
   core/          Pure logic, no DOM. Units, presets, page geometry, book state rules.
   lib/files/     Shared file reading: format detection, image sizes, PDF splitting.
+  lib/raster/    Draws pages to canvases (for previews). pdf.js loads lazily here.
   features/
     steps/       The guided flow that shows one step at a time.
     settings/    Pick the platform, trim size, bleed and layout options.
@@ -19,6 +20,7 @@ src/
     import/      Turn dropped files into page items (PNG, JPG, WebP, PDF).
     page-list/   Show pages, reorder and remove them.
     compile/     Build the print-ready PDF from settings + pages.
+    preview/     3D book preview (three.js, loaded only when the step opens).
     export/      The "Download PDF" panel and its checks.
   app/           The store that holds state, the announcer and a DOM helper.
   main.ts        Wiring: lists the steps and which features each one mounts.
@@ -43,3 +45,7 @@ settings ──► store.settings
                          ▼
                       compile ──► PDF bytes ──► export (download)
 ```
+
+## Heavy features load late
+
+Anything big (three.js, pdf.js) is behind a dynamic `import()`, so the first visit only downloads the core app. Features that use the GPU listen for the `step:enter` and `step:leave` events (`src/app/step-events.ts`). They build their scene on enter and free all of it on leave.
