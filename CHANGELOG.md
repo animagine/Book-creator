@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- PDF compiler (`src/features/compile/`): builds the book with MediaBox, BleedBox and TrimBox per page, blank backs, fit or fill placement, title and author metadata. Source PDFs are loaded once and embedded as vector pages; blank source pages are handled.
 - Page list (`src/features/page-list/`): thumbnails, move up/down and remove buttons that work by keyboard, focus kept on the moved page, and a per-page print DPI badge.
 - Book checks (`src/core/quality.ts`): empty book, platform page limits and images below 300 DPI.
 - Import pages (`src/features/import/`): PNG, JPG, WebP (converted to PNG) and PDF (one page item per PDF page). Files are identified by their bytes, not their names. Bad files are reported one by one without stopping the rest.
