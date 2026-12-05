@@ -22,7 +22,7 @@ export function mountImportPanel(container: HTMLElement, store: Store): () => vo
     el("p", { class: "hint" }, ["PNG, JPG, WebP or PDF. A PDF with many pages adds every page."]),
   ]);
   const section = el("section", { class: "panel", "aria-labelledby": "import-heading" }, [
-    el("h2", { id: "import-heading" }, ["2. Add your pages"]),
+    el("h2", { id: "import-heading", tabindex: "-1" }, ["Add your inside pages"]),
     dropZone,
     errorList,
   ]);

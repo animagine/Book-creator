@@ -13,12 +13,15 @@ src/
   core/          Pure logic, no DOM. Units, presets, page geometry, book state rules.
   lib/files/     Shared file reading: format detection, image sizes, PDF splitting.
   features/
+    steps/       The guided flow that shows one step at a time.
     settings/    Pick the platform, trim size, bleed and layout options.
+    page-slot/   Holds one page: used for the cover and the back page.
     import/      Turn dropped files into page items (PNG, JPG, WebP, PDF).
     page-list/   Show pages, reorder and remove them.
     compile/     Build the print-ready PDF from settings + pages.
     export/      The "Download PDF" panel and its checks.
-  app/           The store that holds state, and the wiring that mounts features.
+  app/           The store that holds state, the announcer and a DOM helper.
+  main.ts        Wiring: lists the steps and which features each one mounts.
   styles/        Global styles and design tokens.
 ```
 

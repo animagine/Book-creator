@@ -26,6 +26,11 @@ describe("checkBook", () => {
     expect(checkBook({ cover: null, pages: [], backPage: null }, specFromPreset("kdp"), layout, {})[0]?.level).toBe("error");
   });
 
+  it("warns when there is no cover", () => {
+    const checks = checkBook({ cover: null, pages: [image("a", 5000, 5000)], backPage: null }, specFromPreset("home"), layout, {});
+    expect(checks.some((c) => c.message.startsWith("No cover page"))).toBe(true);
+  });
+
   it("checks the cover's resolution too", () => {
     const dpi = imageDpiByPage(
       { cover: image("cover", 850, 1100), pages: [image("a", 5000, 5000)], backPage: null },

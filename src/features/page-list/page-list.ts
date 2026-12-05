@@ -13,7 +13,7 @@ export function mountPageList(container: HTMLElement, store: Store): () => void 
   const list = el("ol", { class: "page-list" });
   const empty = el("p", { class: "hint" }, ["No pages yet. Add some above."]);
   const section = el("section", { class: "panel", "aria-labelledby": "pages-heading" }, [
-    el("h2", { id: "pages-heading" }, ["3. Arrange your pages"]),
+    el("h2", { id: "pages-heading" }, ["Arrange your pages"]),
     empty,
     list,
   ]);

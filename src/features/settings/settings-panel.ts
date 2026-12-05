@@ -91,7 +91,7 @@ export function mountSettingsPanel(container: HTMLElement, store: Store): () => 
   ]);
 
   const section = el("section", { class: "panel", "aria-labelledby": "settings-heading" }, [
-    el("h2", { id: "settings-heading" }, ["1. Choose where you'll print"]),
+    el("h2", { id: "settings-heading", tabindex: "-1" }, ["Choose where you'll print"]),
     form,
   ]);
 

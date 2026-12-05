@@ -24,7 +24,7 @@ export function mountExportPanel(container: HTMLElement, store: Store): () => vo
     status,
   ]);
   const section = el("section", { class: "panel", "aria-labelledby": "export-heading" }, [
-    el("h2", { id: "export-heading" }, ["4. Download your book"]),
+    el("h2", { id: "export-heading", tabindex: "-1" }, ["Download your book"]),
     form,
   ]);
 
@@ -35,7 +35,8 @@ export function mountExportPanel(container: HTMLElement, store: Store): () => vo
 
   function render(state: AppState): void {
     const total = printedSequence(state, state.layout.blankBacks).length;
-    summary.textContent = `${PRESETS[state.spec.platformId].name}, ${state.spec.trimWidth} × ${state.spec.trimHeight} in, ${total} printed page${total === 1 ? "" : "s"}.`;
+    const extras = [state.cover ? "a cover" : "", state.backPage ? "a back page" : ""].filter(Boolean).join(" and ");
+    summary.textContent = `${PRESETS[state.spec.platformId].name}, ${state.spec.trimWidth} × ${state.spec.trimHeight} in, ${total} printed page${total === 1 ? "" : "s"}${extras ? `, with ${extras}` : ""}.`;
     const results = checkBook(state, state.spec, state.layout, limitsFor(state));
     checks.replaceChildren(...results.map((check) => el("li", { class: `check check-${check.level}` }, [check.message])));
   }

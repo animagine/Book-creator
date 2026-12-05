@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Guided steps (`src/features/steps/`): Print setup, Cover, Inside pages, Back page and Download, one at a time. Progress list you can jump around in, Back and Next buttons, and Skip on optional steps that are still empty. Focus moves to each step's heading. The download step warns when there's no cover.
 - Cover and back page pickers (`src/features/page-slot/`): one reusable component that holds a single page, with preview, DPI badge, Replace and Remove. A multi-page PDF uses its first page and says so.
 - Cover page and back page in the book model and PDF (`src/core/book.ts`). The cover is page 1. The back page is always last and on an even page, with a blank added before it if needed. Cover and back images are included in the DPI checks.
 

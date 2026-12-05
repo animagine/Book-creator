@@ -60,6 +60,9 @@ export function checkBook(
       message: `This platform allows at most ${limits.maxPages} pages. Your book has ${total}.`,
     });
   }
+  if (!book.cover) {
+    checks.push({ level: "warning", message: "No cover page. Your book will start with the first inside page." });
+  }
   const lowRes = [...imageDpiByPage(book, spec, layout).values()].filter((dpi) => dpi < MIN_PRINT_DPI);
   if (lowRes.length > 0) {
     checks.push({
