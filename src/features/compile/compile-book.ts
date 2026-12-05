@@ -1,4 +1,4 @@
-import { PDFDocument, type PDFEmbeddedPage, type PDFImage, type PDFPage } from "@pdfme/pdf-lib";
+import type { PDFDocument, PDFEmbeddedPage, PDFImage, PDFPage } from "@pdfme/pdf-lib";
 import { printedSequence, type BookContent, type PageItem, type PdfPage } from "../../core/book";
 import { pageLayout, placeContent, type Rect } from "../../core/geometry";
 import type { PrintSpec } from "../../core/print-spec";
@@ -25,7 +25,7 @@ function applyBoxes(page: PDFPage, mediaBox: Rect, bleedBox: Rect, trimBox: Rect
 }
 
 /** Loads each source PDF once, even when many of its pages are used. Keyed by the shared bytes. */
-function createSourceCache() {
+function createSourceCache(PDFDocument: typeof import("@pdfme/pdf-lib").PDFDocument) {
   const sources = new Map<Uint8Array, Promise<PDFDocument>>();
   return (page: PdfPage): Promise<PDFDocument> => {
     const cached = sources.get(page.bytes);
@@ -64,6 +64,8 @@ function draw(target: PDFPage, drawable: Drawable, area: Rect, fit: LayoutChoice
 export async function compileBook(input: CompileInput): Promise<Result<Uint8Array>> {
   if (input.pages.length === 0) return err("Add at least one inside page before downloading.");
 
+  // Loaded on first download so the PDF library isn't part of the first page load.
+  const { PDFDocument } = await import("@pdfme/pdf-lib");
   const doc = await PDFDocument.create();
   doc.setTitle(input.title.trim() || "Untitled book");
   if (input.author.trim()) doc.setAuthor(input.author.trim());
@@ -71,7 +73,7 @@ export async function compileBook(input: CompileInput): Promise<Result<Uint8Arra
   doc.setProducer("Book Creator");
 
   const sequence = printedSequence(input, input.layout.blankBacks);
-  const loadSource = createSourceCache();
+  const loadSource = createSourceCache(PDFDocument);
 
   for (const [index, printed] of sequence.entries()) {
     const pageNumber = index + 1;

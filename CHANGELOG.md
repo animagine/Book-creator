@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The PDF library now loads on first use: when a PDF is imported or the book is downloaded. The first page load's JavaScript went from 609 KB (248 KB gzipped) to 36 KB (13 KB gzipped).
+
 ### Added
 
 - Preview step between Back page and Download (`src/main.ts`).
