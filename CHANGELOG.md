@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Preview step between Back page and Download (`src/main.ts`).
 - 3D book preview (`src/features/preview/`): a three.js book with curling page turns, a spine shadow and a soft drop shadow. You can turn pages with buttons, arrow keys, a tap on either half, or a swipe. How it stays light:
   - three.js (about 130 KB gzipped) and pdf.js load only when the Preview step opens. pdf.js loads only if the book has PDF pages.
   - It renders only while something moves. Nothing redraws when the book is still.
