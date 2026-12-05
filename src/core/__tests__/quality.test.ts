@@ -16,18 +16,27 @@ const layout = { fit: "fill" as const, blankBacks: true };
 
 describe("imageDpiByPage", () => {
   it("flags a small image as low resolution", () => {
-    const dpi = imageDpiByPage([image("small", 850, 1100)], specFromPreset("home"), layout);
+    const dpi = imageDpiByPage({ cover: null, pages: [image("small", 850, 1100)], backPage: null }, specFromPreset("home"), layout);
     expect(dpi.get("small")).toBe(100);
   });
 });
 
 describe("checkBook", () => {
   it("blocks an empty book", () => {
-    expect(checkBook([], specFromPreset("kdp"), layout, {})[0]?.level).toBe("error");
+    expect(checkBook({ cover: null, pages: [], backPage: null }, specFromPreset("kdp"), layout, {})[0]?.level).toBe("error");
+  });
+
+  it("checks the cover's resolution too", () => {
+    const dpi = imageDpiByPage(
+      { cover: image("cover", 850, 1100), pages: [image("a", 5000, 5000)], backPage: null },
+      specFromPreset("home"),
+      layout,
+    );
+    expect(dpi.get("cover")).toBe(100);
   });
 
   it("warns when a KDP book is under 24 pages", () => {
-    const checks = checkBook([image("a", 5000, 5000)], specFromPreset("kdp"), layout, { minPages: 24 });
+    const checks = checkBook({ cover: null, pages: [image("a", 5000, 5000)], backPage: null }, specFromPreset("kdp"), layout, { minPages: 24 });
     expect(checks.map((c) => c.message)).toContain("This platform needs at least 24 pages. Your book has 2.");
   });
 });

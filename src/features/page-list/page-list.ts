@@ -58,7 +58,7 @@ export function mountPageList(container: HTMLElement, store: Store): () => void 
 
   function render(state: AppState): void {
     thumbnails.keepOnly(state.pages);
-    const dpi = imageDpiByPage(state.pages, state.spec, state.layout);
+    const dpi = imageDpiByPage(state, state.spec, state.layout);
     empty.hidden = state.pages.length > 0;
     list.replaceChildren(
       ...state.pages.map((page, index) => pageRow(page, index, state.pages.length, dpi.get(page.id))),
@@ -97,7 +97,7 @@ export function mountPageList(container: HTMLElement, store: Store): () => void 
 
   list.addEventListener("click", onClick);
   const unsubscribe = store.subscribe((state, previous) => {
-    const changed = state.pages !== previous.pages || state.spec !== previous.spec || state.layout !== previous.layout;
+    const changed = state.pages !== previous.pages || state.cover !== previous.cover || state.backPage !== previous.backPage || state.spec !== previous.spec || state.layout !== previous.layout;
     if (changed) render(state);
   });
   render(store.get());

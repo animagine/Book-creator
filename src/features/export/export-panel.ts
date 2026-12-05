@@ -34,16 +34,16 @@ export function mountExportPanel(container: HTMLElement, store: Store): () => vo
   };
 
   function render(state: AppState): void {
-    const total = printedSequence(state.pages, state.layout.blankBacks).length;
+    const total = printedSequence(state, state.layout.blankBacks).length;
     summary.textContent = `${PRESETS[state.spec.platformId].name}, ${state.spec.trimWidth} × ${state.spec.trimHeight} in, ${total} printed page${total === 1 ? "" : "s"}.`;
-    const results = checkBook(state.pages, state.spec, state.layout, limitsFor(state));
+    const results = checkBook(state, state.spec, state.layout, limitsFor(state));
     checks.replaceChildren(...results.map((check) => el("li", { class: `check check-${check.level}` }, [check.message])));
   }
 
   async function onSubmit(event: Event): Promise<void> {
     event.preventDefault();
     const state = store.get();
-    const blocking = checkBook(state.pages, state.spec, state.layout, limitsFor(state)).filter((c) => c.level === "error");
+    const blocking = checkBook(state, state.spec, state.layout, limitsFor(state)).filter((c) => c.level === "error");
     if (blocking.length > 0) {
       status.textContent = blocking.map((c) => c.message).join(" ");
       return;
@@ -72,7 +72,7 @@ export function mountExportPanel(container: HTMLElement, store: Store): () => vo
   form.addEventListener("submit", submitHandler);
   form.addEventListener("input", onInput);
   const unsubscribe = store.subscribe((state, previous) => {
-    if (state.pages !== previous.pages || state.spec !== previous.spec || state.layout !== previous.layout) render(state);
+    if (state.pages !== previous.pages || state.cover !== previous.cover || state.backPage !== previous.backPage || state.spec !== previous.spec || state.layout !== previous.layout) render(state);
   });
   render(store.get());
   container.append(section);

@@ -47,3 +47,6 @@ All sizes are in inches. 1 inch = 72 PDF points.
 - Page 1 is a right-hand (recto) page. Odd pages are on the right, even pages on the left.
 - "Outside" means the right edge on odd pages and the left edge on even pages. The inside margin is on the opposite side.
 - With **blank backs** on (the default for coloring books), each design is followed by a blank page so markers don't bleed through onto the next design.
+- The **cover page** is page 1. With blank backs on, it gets a blank behind it too, so the first design starts on a right-hand page.
+- The **back page** is always the last page and always lands on an even (left-hand) page, so it faces outward on the last sheet. The app adds one blank before it when needed.
+- Note: for Amazon KDP, IngramSpark and Lulu print books, the printed cover (front, spine and back as one wraparound image) is uploaded as a **separate file**. The cover and back pages here are part of the interior PDF, which is right for home printing, screen reading and books with a title page.

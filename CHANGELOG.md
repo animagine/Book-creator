@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Cover page and back page in the book model and PDF (`src/core/book.ts`). The cover is page 1. The back page is always last and on an even page, with a blank added before it if needed. Cover and back images are included in the DPI checks.
+
 ### Changed
 
 - Moved file reading from `features/import/` to `src/lib/files/` so other features (like the cover picker) can use it without importing another feature.
