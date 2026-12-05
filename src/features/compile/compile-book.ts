@@ -1,12 +1,11 @@
 import { PDFDocument, type PDFEmbeddedPage, type PDFImage, type PDFPage } from "@pdfme/pdf-lib";
-import { printedSequence, type PageItem, type PdfPage } from "../../core/book";
+import { printedSequence, type BookContent, type PageItem, type PdfPage } from "../../core/book";
 import { pageLayout, placeContent, type Rect } from "../../core/geometry";
 import type { PrintSpec } from "../../core/print-spec";
 import { contentArea, type LayoutChoice } from "../../core/quality";
 import { err, ok, type Result } from "../../core/result";
 
-export interface CompileInput {
-  readonly pages: readonly PageItem[];
+export interface CompileInput extends BookContent {
   readonly spec: PrintSpec;
   readonly layout: LayoutChoice;
   readonly title: string;
@@ -63,7 +62,7 @@ function draw(target: PDFPage, drawable: Drawable, area: Rect, fit: LayoutChoice
  * (bleed) edge switches sides between right- and left-hand pages.
  */
 export async function compileBook(input: CompileInput): Promise<Result<Uint8Array>> {
-  if (input.pages.length === 0) return err("Add at least one page before downloading.");
+  if (input.pages.length === 0) return err("Add at least one inside page before downloading.");
 
   const doc = await PDFDocument.create();
   doc.setTitle(input.title.trim() || "Untitled book");
@@ -71,7 +70,7 @@ export async function compileBook(input: CompileInput): Promise<Result<Uint8Arra
   doc.setCreator("Book Creator");
   doc.setProducer("Book Creator");
 
-  const sequence = printedSequence(input.pages, input.layout.blankBacks);
+  const sequence = printedSequence(input, input.layout.blankBacks);
   const loadSource = createSourceCache();
 
   for (const [index, printed] of sequence.entries()) {

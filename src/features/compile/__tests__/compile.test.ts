@@ -42,6 +42,8 @@ const inches = (points: number) => Math.round((points / 72) * 1000) / 1000;
 describe("compileBook", () => {
   it("builds a KDP book with blank backs and correct boxes", async () => {
     const result = await compileBook({
+      cover: null,
+      backPage: null,
       pages: [imagePage("a"), ...(await pdfPages(2))],
       spec: specFromPreset("kdp"),
       layout: { fit: "fit", blankBacks: true },
@@ -64,6 +66,8 @@ describe("compileBook", () => {
 
   it("handles a PDF page that has no content", async () => {
     const result = await compileBook({
+      cover: null,
+      backPage: null,
       pages: await pdfPages(1, { blank: true }),
       spec: specFromPreset("lulu"),
       layout: { fit: "fit", blankBacks: false },
@@ -75,6 +79,8 @@ describe("compileBook", () => {
 
   it("refuses an empty book", async () => {
     const result = await compileBook({
+      cover: null,
+      backPage: null,
       pages: [],
       spec: specFromPreset("home"),
       layout: { fit: "fit", blankBacks: false },
@@ -87,6 +93,8 @@ describe("compileBook", () => {
   it("reports a broken image by name", async () => {
     const broken: PageItem = { ...imagePage("bad"), bytes: new Uint8Array([0x89, 0x50, 0x4e, 0x47]) };
     const result = await compileBook({
+      cover: null,
+      backPage: null,
       pages: [broken],
       spec: specFromPreset("home"),
       layout: { fit: "fit", blankBacks: false },
@@ -94,6 +102,24 @@ describe("compileBook", () => {
       author: "",
     });
     expect(result).toEqual({ ok: false, error: expect.stringContaining("bad.png") });
+  });
+});
+
+describe("compileBook with cover and back page", () => {
+  it("puts the cover first and the back page last on an even page", async () => {
+    const result = await compileBook({
+      cover: imagePage("cover"),
+      pages: [imagePage("a")],
+      backPage: imagePage("back"),
+      spec: specFromPreset("kdp"),
+      layout: { fit: "fit", blankBacks: true },
+      title: "",
+      author: "",
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const doc = await PDFDocument.load(result.value);
+    expect(doc.getPageCount()).toBe(6);
   });
 });
 

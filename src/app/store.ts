@@ -16,7 +16,9 @@ export interface AppState {
   readonly spec: PrintSpec;
   readonly layout: LayoutOptions;
   readonly meta: BookMeta;
-  readonly pages: readonly PageItem[];
+  readonly cover: PageItem | null;
+  readonly pages: readonly PageItem[]; // inside pages
+  readonly backPage: PageItem | null;
 }
 
 export type Listener = (state: AppState, previous: AppState) => void;
@@ -31,7 +33,9 @@ export const initialState = (): AppState => ({
   spec: specFromPreset("kdp"),
   layout: { fit: "fit", blankBacks: true },
   meta: { title: "", author: "" },
+  cover: null,
   pages: [],
+  backPage: null,
 });
 
 /**

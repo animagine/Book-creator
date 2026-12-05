@@ -1,4 +1,4 @@
-import type { PageItem } from "../../core/book";
+import type { PageItem } from "../core/book";
 
 /**
  * Object URLs for image thumbnails. Each URL holds memory until revoked, so we keep one
@@ -6,6 +6,16 @@ import type { PageItem } from "../../core/book";
  */
 export function createThumbnailCache() {
   const urls = new Map<string, string>();
+
+  /** Revokes URLs for pages that are no longer shown. */
+  function keepOnly(pages: readonly (PageItem | null)[]): void {
+    const live = new Set(pages.filter((p): p is PageItem => p !== null).map((page) => page.id));
+    for (const [id, url] of urls) {
+      if (live.has(id)) continue;
+      URL.revokeObjectURL(url);
+      urls.delete(id);
+    }
+  }
 
   function urlFor(page: PageItem): string | null {
     if (page.kind !== "image") return null;
@@ -15,15 +25,6 @@ export function createThumbnailCache() {
     const url = URL.createObjectURL(new Blob([page.bytes as BlobPart], { type }));
     urls.set(page.id, url);
     return url;
-  }
-
-  function keepOnly(pages: readonly PageItem[]): void {
-    const live = new Set(pages.map((page) => page.id));
-    for (const [id, url] of urls) {
-      if (live.has(id)) continue;
-      URL.revokeObjectURL(url);
-      urls.delete(id);
-    }
   }
 
   const clear = () => keepOnly([]);

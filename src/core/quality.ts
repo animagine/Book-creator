@@ -1,4 +1,4 @@
-import { printedSequence, type PageItem } from "./book";
+import { printedSequence, type BookContent } from "./book";
 import { effectiveDpi, pageLayout, placeContent, type FitMode } from "./geometry";
 import type { PrintSpec } from "./print-spec";
 
@@ -15,13 +15,13 @@ export function contentArea(spec: PrintSpec, layout: LayoutChoice, pageNumber: n
   return layout.fit === "fit" ? boxes.safeArea : boxes.bleedBox;
 }
 
-/** Print DPI for every image page, keyed by page id. PDF pages are vector-friendly and skipped. */
+/** Print DPI for every image page (cover and back included), keyed by page id. PDF pages are skipped. */
 export function imageDpiByPage(
-  pages: readonly PageItem[],
+  book: BookContent,
   spec: PrintSpec,
   layout: LayoutChoice,
 ): ReadonlyMap<string, number> {
-  const sequence = printedSequence(pages, layout.blankBacks);
+  const sequence = printedSequence(book, layout.blankBacks);
   const result = new Map<string, number>();
   sequence.forEach((printed, index) => {
     if (printed.kind !== "content" || printed.page.kind !== "image") return;
@@ -39,15 +39,15 @@ export interface BookCheck {
 
 /** Problems worth showing before download. Errors block the download, warnings don't. */
 export function checkBook(
-  pages: readonly PageItem[],
+  book: BookContent,
   spec: PrintSpec,
   layout: LayoutChoice,
   limits: { minPages?: number; maxPages?: number },
 ): BookCheck[] {
-  if (pages.length === 0) return [{ level: "error", message: "Add at least one page." }];
+  if (book.pages.length === 0) return [{ level: "error", message: "Add at least one inside page." }];
 
   const checks: BookCheck[] = [];
-  const total = printedSequence(pages, layout.blankBacks).length;
+  const total = printedSequence(book, layout.blankBacks).length;
   if (limits.minPages !== undefined && total < limits.minPages) {
     checks.push({
       level: "warning",
@@ -60,7 +60,10 @@ export function checkBook(
       message: `This platform allows at most ${limits.maxPages} pages. Your book has ${total}.`,
     });
   }
-  const lowRes = [...imageDpiByPage(pages, spec, layout).values()].filter((dpi) => dpi < MIN_PRINT_DPI);
+  if (!book.cover) {
+    checks.push({ level: "warning", message: "No cover page. Your book will start with the first inside page." });
+  }
+  const lowRes = [...imageDpiByPage(book, spec, layout).values()].filter((dpi) => dpi < MIN_PRINT_DPI);
   if (lowRes.length > 0) {
     checks.push({
       level: "warning",
