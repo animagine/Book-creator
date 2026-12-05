@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Page list (`src/features/page-list/`): thumbnails, move up/down and remove buttons that work by keyboard, focus kept on the moved page, and a per-page print DPI badge.
+- Book checks (`src/core/quality.ts`): empty book, platform page limits and images below 300 DPI.
 - Import pages (`src/features/import/`): PNG, JPG, WebP (converted to PNG) and PDF (one page item per PDF page). Files are identified by their bytes, not their names. Bad files are reported one by one without stopping the rest.
 - Shared store (`src/app/store.ts`), screen reader announcer and a small DOM helper.
 - Print platform presets for Amazon KDP, IngramSpark, Lulu, home printing and custom sizes (`src/core/presets.ts`), with sources in `docs/PRINT-SPECS.md`.
