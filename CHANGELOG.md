@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Pages deploy re-runs (#5): each attempt now uploads and deploys its own uniquely named artifact (`github-pages-<attempt>`). Before, a re-run left two `github-pages` artifacts in the same run, and `deploy-pages` needs exactly one. A fresh manual run deployed Phase 3 successfully on 2026-12-05.
+- Deploys run on every push to `main` again (martin's call, now that #5 is understood). You can still run one manually from the Actions tab.
 
 ### Changed
 
