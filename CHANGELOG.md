@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Deploys to GitHub Pages are manual for now (Actions > "Deploy to GitHub Pages" > Run workflow). Pushes to main no longer deploy on their own while Pages keeps failing on GitHub's side (#5). CI still tests every PR and push.
+
 - The PDF library now loads on first use: when a PDF is imported or the book is downloaded. The first page load's JavaScript went from 609 KB (248 KB gzipped) to 36 KB (13 KB gzipped).
 
 ### Added
