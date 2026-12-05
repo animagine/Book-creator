@@ -6,6 +6,10 @@ Add your pages (PNG, JPG, WebP or PDF), choose where you'll print (Amazon KDP, I
 
 Everything runs in your browser. Your files never leave your computer.
 
+## Use it online
+
+Once merged to `main`, the app is published at https://animagine.github.io/Book-creator/
+
 ## Run it locally
 
 You need [Node.js](https://nodejs.org/) 20 or newer.
