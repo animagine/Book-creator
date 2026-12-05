@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- App wiring (`src/main.ts`) and mobile-first, WCAG 2.1 AA styles (`src/styles/main.css`): 44px touch targets, visible focus, skip link, AA colour contrast, reduced-motion support. Tested end to end in Chromium: import of all four formats, keyboard reorder, custom size validation and PDF download.
 - Download panel (`src/features/export/`): title and author, a summary, pre-flight checks (errors block, warnings don't), and a Download PDF button with a busy state.
 - Settings panel (`src/features/settings/`): pick a platform, a trim size or a custom size, custom bleed amount and edges, fit or fill, and blank backs. Shows the final PDF page size including bleed. Invalid sizes show an inline error and don't change the book.
 - PDF compiler (`src/features/compile/`): builds the book with MediaBox, BleedBox and TrimBox per page, blank backs, fit or fill placement, title and author metadata. Source PDFs are loaded once and embedded as vector pages; blank source pages are handled.
