@@ -2,16 +2,15 @@ name: Deploy to GitHub Pages
 
 # Publishes the app to GitHub Pages. Tests must pass first.
 #
-# Manual: Actions tab > "Deploy to GitHub Pages" > Run workflow. CI (ci.yml)
-# still tests every PR and push to main. To deploy on every push again, add
-# this under `on:`
-#   push:
-#     branches: [main]
+# Runs on every push to main, and manually from Actions > "Deploy to GitHub
+# Pages" > Run workflow.
 #
 # Re-runs: each attempt uploads its own artifact (github-pages-<attempt>) and
 # deploys exactly that one. deploy-pages needs exactly one matching artifact,
 # and a re-run with the default name left two in the run (issue #5).
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
