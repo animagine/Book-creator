@@ -3,7 +3,7 @@ import { el } from "../../app/dom";
 import type { AppState, Store } from "../../app/store";
 import { movePage, removePageById, type PageItem } from "../../core/book";
 import { imageDpiByPage, MIN_PRINT_DPI } from "../../core/quality";
-import { createThumbnailCache } from "./thumbnails";
+import { createThumbnailCache } from "../../lib/thumbnails";
 
 type Action = "up" | "down" | "remove";
 
