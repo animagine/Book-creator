@@ -8,12 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Cool minimal theme (`src/styles/main.css`): slate neutrals with one teal accent, hairline borders, soft shadows and more whitespace. Options are roomy cards (16–24px padding, 12–16px gaps) that are clickable across the whole card. Every text colour pair is AA-checked and noted in the file.
 - Guided steps (`src/features/steps/`): Print setup, Cover, Inside pages, Back page and Download, one at a time. Progress list you can jump around in, Back and Next buttons, and Skip on optional steps that are still empty. Focus moves to each step's heading. The download step warns when there's no cover.
 - Cover and back page pickers (`src/features/page-slot/`): one reusable component that holds a single page, with preview, DPI badge, Replace and Remove. A multi-page PDF uses its first page and says so.
 - Cover page and back page in the book model and PDF (`src/core/book.ts`). The cover is page 1. The back page is always last and on an even page, with a blank added before it if needed. Cover and back images are included in the DPI checks.
 
 ### Changed
 
+- Panel headings lost their numbers (the step progress shows them now), and the step bar no longer widens the page on phones.
 - Moved the thumbnail cache to `src/lib/thumbnails.ts` so the page list and the cover picker share it.
 - Moved file reading from `features/import/` to `src/lib/files/` so other features (like the cover picker) can use it without importing another feature.
 
