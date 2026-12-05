@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Spread maths (`src/core/spreads.ts`): pairs pages into leaves, describes the open spread, picks texture sizes from the screen (512, 1024 or 1536 px, never more), and picks which leaves need textures near the open spread.
+- Page rasterizer (`src/lib/raster/`): draws a page as it looks after trimming, with art placed exactly where the PDF puts it. Images are decoded already shrunk. PDF pages use pdf.js, which loads only the first time a PDF page needs drawing.
+- Dependencies: `three` and `pdfjs-dist`, both loaded only by the preview step.
 - Step events (`src/app/step-events.ts`): each step's container gets `step:enter` and `step:leave` events, so heavy features can load only when shown and pause when hidden.
 
 ## [0.2.0] - 2026-12-05
