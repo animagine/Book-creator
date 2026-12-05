@@ -42,7 +42,21 @@ jobs:
         with:
           path: ./dist
           name: github-pages-${{ github.run_attempt }}
-      - id: deployment
+      # Pages sometimes answers "Deployment failed, try again later" right after a
+      # merge, while a later attempt with the same artifact works (issue #10).
+      # So try once, wait, and try once more before failing the run.
+      - id: first-try
+        continue-on-error: true
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+      - if: steps.first-try.outcome == 'failure'
+        run: sleep 90
+      - id: retry
+        if: steps.first-try.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      # Exposes the page URL from whichever attempt ran, for the environment link.
+      - id: deployment
+        run: echo "page_url=${{ steps.retry.outputs.page_url || steps.first-try.outputs.page_url }}" >> "$GITHUB_OUTPUT"
